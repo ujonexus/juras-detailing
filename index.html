@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JURAS · Detailing — Profesionálny auto detailing</title>
+<meta name="description" content="JURAS Detailing — kompletný auto detailing interiéru aj exteriéru. Ručné umývanie, leštenie laku, keramická ochrana. Vaše auto v showroom kondícii.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ ZÁKLAD ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cierna:#070708;
+  --povrch:#0d0d10;
+  --povrch-2:#141418;
+  --okraj:rgba(255,255,255,.08);
+  --text:#e9eaee;
+  --text-tlm:#9a9ba3;
+  --akcent:#2b7fd0;          /* tmavšia LED modrá */
+  --akcent-jas:#56a6e6;
+  --chrom:linear-gradient(180deg,#ffffff 0%,#cfd4dc 45%,#8d929c 55%,#eef1f6 100%);
+}
+html{scroll-behavior:smooth;background:var(--cierna)}
+body{
+  background:transparent;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (hover:none){ body{cursor:auto} }
+h1,h2,h3,h4,.logo{font-family:'Sora',sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ============ POZADIE SEKCIE ============ */
+.sec-bg{position:absolute;top:0;left:50%;width:100vw;height:100%;margin-left:-50vw;z-index:0;overflow:hidden}
+.sec-bg img{width:100%;height:110%;object-fit:cover;opacity:.45;filter:grayscale(.12) brightness(.78);will-change:transform}
+.sec-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,7,8,.9) 0%,rgba(7,7,8,.55) 45%,rgba(7,7,8,.9) 100%)}
+.sec-head,.services-grid,.price-grid,.gallery,.reviews-grid,.stats,.steps,.contact-grid{position:relative;z-index:2}
+
+/* ============ KURZOR – LED ODLESK ============ */
+.cursor-glow{
+  position:fixed;top:0;left:0;width:520px;height:520px;
+  margin:-260px 0 0 -260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,127,208,.16) 0%,rgba(43,127,208,.05) 35%,transparent 70%);
+  pointer-events:none;z-index:9998;mix-blend-mode:screen;
+  transition:opacity .4s;will-change:transform}
+.cursor-dot{
+  position:fixed;top:0;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;
+  border-radius:50%;background:#fff;pointer-events:none;z-index:9999;
+  box-shadow:0 0 12px 2px rgba(120,184,235,.9);transition:opacity .3s,width .2s,height .2s}
+@media (hover:none){ .cursor-glow,.cursor-dot{display:none} }
+
+/* ============ NAVIGÁCIA ============ */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.4s}
+header.scrolled{
+  background:rgba(7,7,8,.72);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--okraj)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1240px;margin:0 auto}
+.logo{font-size:1.75rem;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:.7ch;line-height:1}
+.logo .mark{width:9px;height:26px;border-radius:3px;background:linear-gradient(180deg,var(--akcent-jas),var(--akcent));
+  box-shadow:0 0 16px 1px rgba(43,127,208,.6);flex-shrink:0}
+.logo b{background:var(--chrom);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.logo .stack{display:flex;flex-direction:column;line-height:.92}
+.logo .stack span{font-weight:400;color:var(--text-tlm);letter-spacing:.42em;font-size:.4em;text-transform:uppercase;margin-top:3px}
+.foot .logo{font-size:1.4rem}
+.foot .logo .mark{height:22px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:.92rem;color:var(--text-tlm);position:relative;transition:color .3s;font-weight:500}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--akcent);transition:width .35s}
+.nav-links a:not(.btn):hover{color:var(--text)}
+.nav-links a:not(.btn):hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:.6ch;padding:13px 26px;border-radius:100px;
+  font-weight:600;font-size:.92rem;font-family:'Sora',sans-serif;position:relative;overflow:hidden;
+  border:1px solid rgba(43,127,208,.5);color:var(--text);
+  background:linear-gradient(150deg,#1a1c23 0%,#0a0b0e 100%);
+  box-shadow:0 6px 30px -10px rgba(43,127,208,.55),inset 0 1px 0 rgba(255,255,255,.10),inset 0 -10px 20px -12px rgba(43,127,208,.4);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+.btn>*{position:relative;z-index:2}
+.btn svg{stroke:var(--akcent-jas)}
+.btn::after{content:"";position:absolute;top:-50%;left:-140%;width:55%;height:200%;z-index:1;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-22deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%{left:-140%}55%{left:160%}100%{left:160%}}
+.btn:hover{transform:translateY(-3px);border-color:rgba(120,184,235,.7);
+  box-shadow:0 14px 46px -8px rgba(43,127,208,.8),0 0 0 1px rgba(120,184,235,.45),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -12px 24px -12px rgba(43,127,208,.55)}
+.btn:hover::after{animation-duration:1.1s}
+.btn:active{transform:translateY(-1px) scale(.97)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--okraj);box-shadow:none}
+.btn-ghost::after{background:linear-gradient(120deg,transparent,rgba(120,184,235,.35),transparent)}
+.btn-ghost:hover{border-color:rgba(43,127,208,.5);background:rgba(43,127,208,.06);
+  box-shadow:0 10px 36px -10px rgba(43,127,208,.5)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;padding:6px}
+.burger span{width:26px;height:2px;background:var(--text);transition:.3s;border-radius:2px}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;will-change:transform}
+.hero-bg .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transform:scale(1.08);transition:opacity 1.6s ease,transform 6s ease}
+.hero-bg .slide.active{opacity:.55;transform:scale(1.14)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--cierna) 8%,rgba(7,7,8,.45) 55%,rgba(7,7,8,.2) 100%),
+             linear-gradient(0deg,var(--cierna) 2%,transparent 40%)}
+.hero-grid{position:absolute;inset:0;z-index:1;opacity:.4;
+  background-image:linear-gradient(rgba(43,127,208,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,127,208,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(circle at 30% 50%,#000,transparent 75%)}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;
+  font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--akcent);
+  margin-bottom:26px;padding:8px 16px;border:1px solid rgba(43,127,208,.25);border-radius:100px;
+  background:rgba(43,127,208,.05)}
+.eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--akcent);box-shadow:0 0 0 0 rgba(43,127,208,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,127,208,.5)}70%{box-shadow:0 0 0 12px rgba(43,127,208,0)}100%{box-shadow:0 0 0 0 rgba(43,127,208,0)}}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
+.chrome{
+  background:linear-gradient(110deg,#9aa0aa 0%,#ffffff 18%,#cfd4dc 34%,#8d929c 50%,#eef1f6 66%,#aeb3bd 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 20px rgba(120,184,235,.18));animation:chrome-flow 7s linear infinite}
+@keyframes chrome-flow{0%{background-position:140% 0}100%{background-position:-140% 0}}
+.hero p{font-size:clamp(1rem,2vw,1.22rem);color:var(--text-tlm);max-width:540px;margin-bottom:40px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-tlm);
+  display:flex;flex-direction:column;align-items:center;gap:12px}
+.scroll-cue .line{width:1px;height:46px;background:linear-gradient(var(--akcent),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ SPOLOČNÉ NADPISY SEKCIÍ ============ */
+.sec{padding:120px 0}
+.sec-head{max-width:640px;margin-bottom:64px}
+.sec-tag{font-family:'Sora',sans-serif;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--akcent);display:block;margin-bottom:18px}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+.sec-head p{color:var(--text-tlm);font-size:1.05rem}
+
+/* ============ ŠTATISTIKY ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:60px 0;border-top:1px solid var(--okraj);border-bottom:1px solid var(--okraj)}
+.stat .num{font-family:'Sora',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;background:var(--chrom);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--text-tlm);font-size:.9rem;margin-top:6px}
+
+/* ============ SLUŽBY ============ */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{
+  position:relative;padding:38px 34px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(160deg,var(--povrch-2),var(--povrch));
+  border:1px solid var(--okraj);transition:transform .4s,border-color .4s;
+  transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;top:var(--my,50%);left:var(--mx,50%);width:340px;height:340px;
+  transform:translate(-50%,-50%);border-radius:50%;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle,rgba(43,127,208,.14),transparent 70%);pointer-events:none}
+.card:hover{border-color:rgba(43,127,208,.4)}
+.card:hover::before{opacity:1}
+.card .ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;margin-bottom:24px;
+  background:rgba(43,127,208,.08);border:1px solid rgba(43,127,208,.2);transform:translateZ(40px)}
+.card .ico svg{width:28px;height:28px;stroke:var(--akcent);fill:none;stroke-width:1.6}
+.card h3{font-size:1.4rem;margin-bottom:12px;transform:translateZ(28px)}
+.card p{color:var(--text-tlm);font-size:.96rem;transform:translateZ(16px)}
+.card .num-bg{position:absolute;top:18px;right:26px;font-family:'Sora',sans-serif;font-weight:800;font-size:3.4rem;color:rgba(255,255,255,.04)}
+
+/* ============ PROCES ============ */
+.process{border-top:1px solid var(--okraj);border-bottom:1px solid var(--okraj)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.step{padding:0 26px;position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:24px;right:-1px;width:1px;height:calc(100% - 24px);background:var(--okraj)}
+.step .s-num{font-family:'Sora',sans-serif;font-size:.85rem;color:var(--akcent);letter-spacing:.2em;margin-bottom:20px;display:block}
+.step .s-img{border-radius:14px;overflow:hidden;margin-bottom:22px;aspect-ratio:4/3;border:1px solid var(--okraj)}
+.step .s-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.step:hover .s-img img{transform:scale(1.08)}
+.step h4{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--text-tlm);font-size:.9rem}
+
+/* ============ PARALLAX BANNER ============ */
+.banner{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;
+  border-top:1px solid var(--okraj);border-bottom:1px solid var(--okraj)}
+.banner-bg{position:absolute;inset:-18% 0;z-index:0;will-change:transform}
+.banner-bg img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.banner-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--cierna) 5%,rgba(7,7,8,.35) 70%),linear-gradient(0deg,var(--cierna),transparent 65%)}
+.banner-grid{position:absolute;inset:0;z-index:1;opacity:.3;
+  background-image:linear-gradient(rgba(43,127,208,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,127,208,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(circle at 40% 50%,#000,transparent 80%)}
+.banner-content{position:relative;z-index:2;max-width:720px}
+.banner .sec-tag{margin-bottom:18px}
+.banner h2{font-size:clamp(2rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.banner p{color:var(--text-tlm);font-size:1.1rem;max-width:520px;margin-bottom:32px}
+
+/* ============ CENNÍK ============ */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price{
+  position:relative;padding:42px 34px;border-radius:22px;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,var(--povrch-2),var(--povrch));border:1px solid var(--okraj);transition:.4s}
+.price:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.18)}
+.price.top{border-color:rgba(43,127,208,.5);background:linear-gradient(165deg,rgba(43,127,208,.08),var(--povrch));
+  box-shadow:0 30px 70px -30px rgba(43,127,208,.4)}
+.price .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-family:'Sora',sans-serif;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 18px;border-radius:100px;
+  background:linear-gradient(135deg,var(--akcent-jas),var(--akcent));color:#fff;font-weight:600}
+.price .p-name{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.price .p-sub{color:var(--text-tlm);font-size:.9rem;margin-bottom:26px}
+.price .p-cena{font-family:'Sora',sans-serif;font-size:3rem;font-weight:800;margin-bottom:4px}
+.price .p-cena small{font-size:1rem;color:var(--text-tlm);font-weight:400}
+.price .p-od{color:var(--text-tlm);font-size:.82rem;margin-bottom:30px}
+.price ul{list-style:none;margin-bottom:34px;flex:1}
+.price li{padding:11px 0;border-top:1px solid var(--okraj);font-size:.94rem;display:flex;gap:12px;align-items:center;color:var(--text-tlm)}
+.price li svg{width:17px;height:17px;stroke:var(--akcent);fill:none;stroke-width:2.2;flex-shrink:0}
+.price li.off{opacity:.35}
+.price li.off svg{stroke:var(--text-tlm)}
+.price .btn{width:100%;justify-content:center}
+
+/* ============ GALÉRIA ============ */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:200px}
+.gal-item{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--okraj);will-change:transform}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .7s;filter:grayscale(.2) brightness(.85)}
+.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,8,.7),transparent 60%);opacity:0;transition:.5s}
+.gal-item:hover img{transform:scale(1.1);filter:grayscale(0) brightness(1)}
+.gal-item:hover::after{opacity:1}
+.gal-item.big{grid-column:span 2;grid-row:span 2}
+.gal-item.wide{grid-column:span 2}
+
+/* ============ RECENZIE ============ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{padding:34px;border-radius:18px;background:var(--povrch-2);border:1px solid var(--okraj)}
+.review .stars{color:var(--akcent);letter-spacing:3px;margin-bottom:18px;font-size:.95rem}
+.review p{font-size:1rem;margin-bottom:24px}
+.review .who{display:flex;align-items:center;gap:14px}
+.review .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--akcent),#2a6f9e);display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:700;color:#031018}
+.review .who b{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:600}
+.review .who span{color:var(--text-tlm);font-size:.82rem;display:block}
+
+/* ============ KONTAKT ============ */
+.contact{border-top:1px solid var(--okraj)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.c-info h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:22px}
+.c-info>p{color:var(--text-tlm);margin-bottom:36px;font-size:1.05rem}
+.c-row{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--okraj)}
+.c-row:last-of-type{border-bottom:1px solid var(--okraj)}
+.c-row .c-ico{width:46px;height:46px;border-radius:12px;background:rgba(43,127,208,.08);border:1px solid rgba(43,127,208,.2);display:grid;place-items:center;flex-shrink:0}
+.c-row .c-ico svg{width:22px;height:22px;stroke:var(--akcent);fill:none;stroke-width:1.6}
+.c-row .lbl{color:var(--text-tlm);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+.c-row .val{font-family:'Sora',sans-serif;font-size:1.08rem;font-weight:600;transition:color .3s}
+.c-row a:hover .val{color:var(--akcent)}
+.c-media{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--okraj);aspect-ratio:3/4}
+.c-media img{width:100%;height:100%;object-fit:cover}
+.c-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,8,.6),transparent 50%)}
+.c-badge{position:absolute;bottom:26px;left:26px;z-index:2}
+.c-badge .b-t{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700}
+.c-badge .b-s{color:var(--text-tlm);font-size:.88rem}
+
+/* ============ PÄTA ============ */
+footer{padding:60px 0 40px;border-top:1px solid var(--okraj)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.foot .logo{font-size:1.15rem}
+.foot-links{display:flex;gap:26px}
+.foot-links a{color:var(--text-tlm);font-size:.9rem;transition:color .3s}
+.foot-links a:hover{color:var(--text)}
+.copy{color:var(--text-tlm);font-size:.82rem;margin-top:30px;text-align:center;opacity:.6}
+
+/* ============ REVEAL ANIM ============ */
+.reveal{opacity:0;transform:translateY(40px)}
+
+/* ============ MOBIL ============ */
+@media (max-width:900px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;width:min(78%,340px);flex-direction:column;
+    justify-content:center;gap:34px;background:rgba(10,10,13,.96);backdrop-filter:blur(20px);
+    transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:1px solid var(--okraj)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a{font-size:1.2rem}
+  .burger{display:flex}
+  .services-grid,.price-grid,.reviews-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:30px}
+  .step:not(:last-child)::after{display:none}
+  .stats{grid-template-columns:1fr 1fr;gap:40px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .c-media{max-width:420px}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .gal-item.big{grid-column:span 2;grid-row:span 1}
+}
+@media (max-width:540px){
+  .sec{padding:80px 0}
+  .wrap{padding:0 20px}
+  .steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:220px}
+  .gal-item.big,.gal-item.wide{grid-column:span 1}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- KURZOR -->
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAVIGÁCIA -->
+<header id="header">
+  <nav>
+    <a href="#" class="logo"><span class="mark"></span><span class="stack"><b>JURAS</b><span>Detailing</span></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#sluzby">Služby</a>
+      <a href="#proces">Proces</a>
+      <a href="#cennik">Cenník</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn">Rezervovať termín</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg">
+    <img class="slide active" src="assets/01.webp" alt="Čierne Audi po detailingu v LED štúdiu">
+    <img class="slide" src="assets/02.webp" alt="Čierne kupé s odleskami LED svetiel">
+    <img class="slide" src="assets/03.webp" alt="Čierne športové auto v showroom kondícii">
+  </div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow"><span class="pulse"></span>Auto detailing · Trenčín</span>
+    <h1>Vaše auto v <span class="chrome">showroom</span> kondícii.</h1>
+    <p>Kompletný detailing interiéru aj exteriéru. Ručná starostlivosť, korekcia laku a keramická ochrana — aby každý odlesk sedel presne tak, ako má.</p>
+    <div class="hero-cta">
+      <a href="#cennik" class="btn">Pozrieť balíky <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#galeria" class="btn btn-ghost">Naša práca</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ŠTATISTIKY -->
+<section class="wrap">
+  <div class="sec-bg"><img src="assets/011.webp" alt=""></div>
+  <div class="stats">
+    <div class="stat reveal"><div class="num" data-count="850" data-suffix="+">0</div><div class="lbl">ošetrených áut</div></div>
+    <div class="stat reveal"><div class="num" data-count="7" data-suffix="r.">0</div><div class="lbl">rokov skúseností</div></div>
+    <div class="stat reveal"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">ručná práca</div></div>
+    <div class="stat reveal"><div class="num" data-count="5" data-suffix="★">0</div><div class="lbl">priemerné hodnotenie</div></div>
+  </div>
+</section>
+
+<!-- SLUŽBY -->
+<section class="sec wrap" id="sluzby">
+  <div class="sec-bg"><img src="assets/010.webp" alt=""></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">Čo ponúkame</span>
+    <h2>Služby šité na mieru vášmu autu</h2>
+    <p>Od rýchleho osvieženia až po kompletnú obnovu laku. Každý zákrok robíme ručne, s dôrazom na detail.</p>
+  </div>
+  <div class="services-grid">
+    <div class="card reveal" data-tilt>
+      <span class="num-bg">01</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 14c0-3 2-5 5-5h6c3 0 5 2 5 5M6 14v3a1 1 0 001 1h1M18 14v3a1 1 0 01-1 1h-1M8 9l1-4h6l1 4M9 18h6"/></svg></div>
+      <h3>Ručné umývanie</h3>
+      <p>Šetrná dvojkbelíková metóda, dekontaminácia laku a bezpečné sušenie mikrovláknom. Žiadne víry, žiadne škrabance.</p>
+    </div>
+    <div class="card reveal" data-tilt>
+      <span class="num-bg">02</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l2-6h14l2 6M5 11h14v6a1 1 0 01-1 1h-2M5 11v6a1 1 0 001 1h2M8 18v2M16 18v2M9 14h6"/></svg></div>
+      <h3>Detailing interiéru</h3>
+      <p>Hĺbkové tepovanie, čistenie kože a plastov, dezinfekcia ozónom a obnova pôvodnej vône. Interiér ako nový.</p>
+    </div>
+    <div class="card reveal" data-tilt>
+      <span class="num-bg">03</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></div>
+      <h3>Detailing exteriéru &amp; leštenie</h3>
+      <p>Viacstupňová korekcia laku, odstránenie škrabancov a hologramov. Hĺbka a lesk farby, na aký ste pri kúpe ani nemali nárok.</p>
+    </div>
+    <div class="card reveal" data-tilt>
+      <span class="num-bg">04</span>
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Keramická ochrana &amp; PPF</h3>
+      <p>Keramický povlak alebo ochranná fólia laku. Dlhodobá ochrana proti UV, chémii a drobným odreninám — lesk vydrží roky.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES -->
+<section class="sec process" id="proces">
+  <div class="sec-bg"><img src="assets/05.webp" alt=""></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Ako to prebieha</span>
+      <h2>Štyri kroky k dokonalému lesku</h2>
+      <p>Prehľadný postup, pri ktorom presne viete, čo sa s vaším autom deje.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="s-num">KROK 01</span>
+        <div class="s-img"><img src="assets/04.webp" alt="Umývanie auta penou"></div>
+        <h4>Príprava &amp; umytie</h4>
+        <p>Predmytie penou, ručné umytie a dôkladná dekontaminácia povrchu.</p>
+      </div>
+      <div class="step reveal">
+        <span class="s-num">KROK 02</span>
+        <div class="s-img"><img src="assets/013.webp" alt="Leštenie laku auta"></div>
+        <h4>Korekcia &amp; leštenie</h4>
+        <p>Strojové leštenie, odstránenie škrabancov a obnova hĺbky farby.</p>
+      </div>
+      <div class="step reveal">
+        <span class="s-num">KROK 03</span>
+        <div class="s-img"><img src="assets/011.webp" alt="Detail laku s ochranou"></div>
+        <h4>Ochrana laku</h4>
+        <p>Nános keramického povlaku alebo aplikácia ochrannej PPF fólie.</p>
+      </div>
+      <div class="step reveal">
+        <span class="s-num">KROK 04</span>
+        <div class="s-img"><img src="assets/012.webp" alt="Finálne sušenie a kontrola"></div>
+        <h4>Sušenie &amp; kontrola</h4>
+        <p>Finálne sušenie, kontrola pod LED osvetlením a odovzdanie auta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BANNER 1 -->
+<section class="banner">
+  <div class="banner-bg"><img src="assets/09.webp" alt="Čierny Mercedes po detailingu"></div>
+  <div class="banner-grid"></div>
+  <div class="wrap banner-content reveal">
+    <span class="sec-tag">Náš prístup</span>
+    <h2>Posadnutí <span class="chrome">každým detailom.</span></h2>
+    <p>Nepoznáme "dosť dobré". Pracujeme, kým posledný odlesk nesadne presne tam, kam patrí.</p>
+    <a href="#galeria" class="btn btn-ghost">Pozrieť výsledky</a>
+  </div>
+</section>
+
+<!-- CENNÍK -->
+<section class="sec wrap" id="cennik">
+  <div class="sec-bg"><img src="assets/07.webp" alt=""></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">Cenník</span>
+    <h2>Vyberte si svoj balík</h2>
+    <p>Orientačné ceny podľa veľkosti a stavu auta. Presnú cenu radi pripravíme po obhliadke.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price reveal">
+      <div class="p-name">Basic</div>
+      <div class="p-sub">Rýchle osvieženie</div>
+      <div class="p-cena">49 €</div>
+      <div class="p-od">orientačná cena</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Ručné umývanie exteriéru</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Čistenie diskov a pneumatík</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Vysávanie interiéru</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Umytie okien</li>
+        <li class="off"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Korekcia laku</li>
+        <li class="off"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Keramická ochrana</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-ghost">Mám záujem</a>
+    </div>
+    <div class="price top reveal">
+      <span class="badge">Najobľúbenejší</span>
+      <div class="p-name">Premium</div>
+      <div class="p-sub">Interiér + exteriér</div>
+      <div class="p-cena">149 €</div>
+      <div class="p-od">orientačná cena</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Všetko z balíka Basic</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Hĺbkové tepovanie interiéru</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Čistenie kože a plastov</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Dekontaminácia &amp; jednokrokové leštenie</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Ochranný vosk / sealant</li>
+        <li class="off"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Keramická ochrana</li>
+      </ul>
+      <a href="#kontakt" class="btn">Mám záujem</a>
+    </div>
+    <div class="price reveal">
+      <div class="p-name">Ultimate</div>
+      <div class="p-sub">Plná obnova &amp; ochrana</div>
+      <div class="p-cena">349 €</div>
+      <div class="p-od">orientačná cena</div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Všetko z balíka Premium</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Viacstupňová korekcia laku</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Keramická ochrana (2 roky)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Ochrana skiel a diskov</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Dezinfekcia ozónom</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Prioritný termín</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-ghost">Mám záujem</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALÉRIA -->
+<section class="sec wrap" id="galeria">
+  <div class="sec-bg"><img src="assets/06.webp" alt=""></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">Galéria</span>
+    <h2>Výsledky, ktoré hovoria za nás</h2>
+    <p>Reálne autá po našom detailingu. Každý odlesk je dôkazom poctivej ručnej práce.</p>
+  </div>
+  <div class="gallery">
+    <div class="gal-item big reveal"><img src="assets/03.webp" alt="Čierne športové auto po detailingu"></div>
+    <div class="gal-item reveal"><img src="assets/01.webp" alt="Audi po detailingu"></div>
+    <div class="gal-item reveal"><img src="assets/07.webp" alt="Detail svetlometu"></div>
+    <div class="gal-item wide reveal"><img src="assets/08.webp" alt="Mokré lesklé auto"></div>
+    <div class="gal-item reveal"><img src="assets/09.webp" alt="Mercedes po detailingu"></div>
+    <div class="gal-item reveal"><img src="assets/06.webp" alt="Umývanie auta penou"></div>
+    <div class="gal-item reveal"><img src="assets/010.webp" alt="Audi v štúdiu"></div>
+    <div class="gal-item reveal"><img src="assets/011.webp" alt="Detail laku s kvapkami"></div>
+  </div>
+</section>
+
+<!-- RECENZIE -->
+<section class="sec wrap" id="recenzie">
+  <div class="sec-bg"><img src="assets/013.webp" alt=""></div>
+  <div class="sec-head reveal">
+    <span class="sec-tag">Recenzie</span>
+    <h2>Čo hovoria naši zákazníci</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Auto vyzerá lepšie ako v deň, keď som ho kúpil. Lak je hlboký, interiér ako nový. Profík na svojom mieste."</p>
+      <div class="who"><div class="av">M</div><div><b>Martin K.</b><span>Audi RS7</span></div></div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Keramika drží parádne, voda sa len zliepa do guľôčok. Komunikácia super, termín dodržaný. Odporúčam."</p>
+      <div class="who"><div class="av">L</div><div><b>Lucia B.</b><span>Mercedes E</span></div></div>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Dali mi auto po dovolenke do poriadku — piesok, hmyz, všetko preč. Výsledok absolútna špička."</p>
+      <div class="who"><div class="av">P</div><div><b>Peter H.</b><span>BMW radu 5</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BANNER 2 -->
+<section class="banner">
+  <div class="banner-bg"><img src="assets/08.webp" alt="Čierne auto v daždi po keramickej ochrane"></div>
+  <div class="banner-grid"></div>
+  <div class="wrap banner-content reveal">
+    <span class="sec-tag">Dohodnime sa</span>
+    <h2>Pripravení vrátiť autu <span class="chrome">jeho lesk?</span></h2>
+    <p>Rezervujte si termín ešte dnes. Pripravíme cenovú ponuku presne pre vaše auto.</p>
+    <a href="#kontakt" class="btn">Rezervovať termín</a>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="sec contact" id="kontakt">
+  <div class="sec-bg"><img src="assets/012.webp" alt=""></div>
+  <div class="wrap contact-grid">
+    <div class="c-info reveal">
+      <span class="sec-tag">Kontakt</span>
+      <h2>Dohodnime si termín</h2>
+      <p>Napíšte alebo zavolajte — radi vám pripravíme cenovú ponuku na mieru a navrhneme najvhodnejší balík pre vaše auto.</p>
+      <a href="tel:+421900000000"><div class="c-row">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div>
+        <div><div class="lbl">Telefón</div><div class="val">+421 900 000 000</div></div>
+      </div></a>
+      <a href="mailto:info@juras-detailing.sk"><div class="c-row">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><div class="lbl">E-mail</div><div class="val">info@juras-detailing.sk</div></div>
+      </div></a>
+      <div class="c-row">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div><div class="lbl">Adresa</div><div class="val">Ulica 000, Trenčín</div></div>
+      </div>
+      <a href="#" target="_blank"><div class="c-row">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div><div class="lbl">Instagram</div><div class="val">@juras_detailing</div></div>
+      </a></div>
+      <div class="c-row" style="border-top:none">
+        <div class="c-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><div class="lbl">Otváracie hodiny</div><div class="val">Po — Pia · 8:00 – 18:00</div></div>
+      </div>
+    </div>
+    <div class="c-media reveal">
+      <img src="assets/05.webp" alt="Auto počas detailingu">
+      <div class="c-badge">
+        <div class="b-t">JURAS Detailing</div>
+        <div class="b-s">Poctivá ručná práca · Trenčín</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PÄTA -->
+<footer>
+  <div class="wrap foot">
+    <a href="#" class="logo"><span class="mark"></span><span class="stack"><b>JURAS</b><span>Detailing</span></span></a>
+    <div class="foot-links">
+      <a href="#sluzby">Služby</a>
+      <a href="#cennik">Cenník</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </div>
+  <div class="wrap"><div class="copy">© 2026 JURAS Detailing · Všetky práva vyhradené</div></div>
+</footer>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ====== KURZOR – LED odlesk sledujúci myš ====== */
+const glow=document.getElementById('cursorGlow'),dot=document.getElementById('cursorDot');
+if(window.matchMedia('(hover:hover)').matches){
+  const xT=gsap.quickTo(glow,"x",{duration:.6,ease:"power3"}),
+        yT=gsap.quickTo(glow,"y",{duration:.6,ease:"power3"}),
+        xD=gsap.quickTo(dot,"x",{duration:.12,ease:"power2"}),
+        yD=gsap.quickTo(dot,"y",{duration:.12,ease:"power2"});
+  window.addEventListener('mousemove',e=>{xT(e.clientX);yT(e.clientY);xD(e.clientX);yD(e.clientY)});
+  document.querySelectorAll('a,.card,.price,.gal-item,.burger').forEach(el=>{
+    el.addEventListener('mouseenter',()=>gsap.to(dot,{scale:2.4,duration:.3}));
+    el.addEventListener('mouseleave',()=>gsap.to(dot,{scale:1,duration:.3}));
+  });
+}
+
+/* ====== HEADER scroll stav ====== */
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>40));
+
+/* ====== MOBILNÉ MENU ====== */
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
+
+/* ====== HERO – crossfade 3 obrázkov ====== */
+const slides=document.querySelectorAll('.hero-bg .slide');
+let si=0;
+setInterval(()=>{
+  slides[si].classList.remove('active');
+  si=(si+1)%slides.length;
+  slides[si].classList.add('active');
+},5000);
+
+/* ====== HERO parallax podľa myši ====== */
+const heroBg=document.getElementById('heroBg');
+window.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5),y=(e.clientY/window.innerHeight-.5);
+  gsap.to(heroBg,{x:x*-40,y:y*-30,duration:1,ease:"power2"});
+});
+
+/* ====== 3D TILT na kartách služieb ====== */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
+    const rx=((cy/r.height)-.5)*-10,ry=((cx/r.width)-.5)*12;
+    card.style.setProperty('--mx',cx+'px');card.style.setProperty('--my',cy+'px');
+    gsap.to(card,{rotateX:rx,rotateY:ry,duration:.4,ease:"power2",transformPerspective:900});
+  });
+  card.addEventListener('mouseleave',()=>gsap.to(card,{rotateX:0,rotateY:0,duration:.6,ease:"power3"}));
+});
+
+/* ====== GALÉRIA – jemný parallax dlaždíc ====== */
+gsap.utils.toArray('.gal-item img').forEach(img=>{
+  gsap.fromTo(img,{yPercent:-8},{yPercent:8,ease:"none",
+    scrollTrigger:{trigger:img.closest('.gal-item'),scrub:true,start:"top bottom",end:"bottom top"}});
+});
+
+/* ====== PARALLAX BANNERY + POZADIA SEKCIÍ ====== */
+gsap.utils.toArray('.banner-bg').forEach(bg=>{
+  gsap.fromTo(bg,{yPercent:-12},{yPercent:12,ease:"none",
+    scrollTrigger:{trigger:bg.closest('.banner'),scrub:true,start:"top bottom",end:"bottom top"}});
+});
+gsap.utils.toArray('.sec-bg img').forEach(img=>{
+  gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:"none",
+    scrollTrigger:{trigger:img.closest('section'),scrub:true,start:"top bottom",end:"bottom top"}});
+});
+
+/* ====== SCROLL REVEAL ====== */
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",
+    scrollTrigger:{trigger:el,start:"top 86%"}});
+});
+
+/* ====== ŠTATISTIKY – počítadlo ====== */
+gsap.utils.toArray('.num[data-count]').forEach(el=>{
+  const end=+el.dataset.count,suf=el.dataset.suffix||'',obj={v:0};
+  ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:()=>{
+    gsap.to(obj,{v:end,duration:1.8,ease:"power2.out",
+      onUpdate:()=>el.textContent=Math.round(obj.v)+suf});
+  }});
+});
+
+/* ====== HERO úvodná animácia ====== */
+gsap.from('.hero-content > *',{opacity:0,y:36,duration:1,stagger:.13,ease:"power3.out",delay:.2});
+</script>
+</body>
+</html>
